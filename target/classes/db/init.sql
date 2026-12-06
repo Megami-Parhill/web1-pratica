@@ -17,7 +17,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS customers_email_lower_idx
 
 CREATE TABLE IF NOT EXISTS cart_items (
     session_id VARCHAR(128) NOT NULL,
-    product_id INTEGER NOT NULL REFERENCES products(id),
+    product_id INTEGER NOT NULL,
     quantity INTEGER NOT NULL CHECK (quantity > 0),
-    PRIMARY KEY (session_id, product_id)
+    PRIMARY KEY (session_id, product_id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
 );

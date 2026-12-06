@@ -11,6 +11,15 @@ public final class ConnectionFactory {
     private ConnectionFactory() {
     }
 
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException(
+                    "Driver JDBC PostgreSQL não encontrado.", e);
+        }
+    }
+
     public static Connection getConnection() throws SQLException {
         String url = env("DB_URL", "jdbc:postgresql://"
                 + env("DB_HOST", "localhost") + ":"

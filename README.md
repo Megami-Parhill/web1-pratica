@@ -41,8 +41,8 @@ Também é possível criar uma conta pela opção **Sign up** ou pelo link de ca
 ## Como testar DELETE
 Abra as ferramentas de desenvolvedor do navegador ou use curl. Para curl, a sessão precisa ser mantida com cookies:
 ```bash
-curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/loja-web-sessao/carrinho/itens?id=2'
-curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/loja-web-sessao/carrinho'
+curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/carrinho/itens?id=2'
+curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/carrinho'
 ```
 
 ## Sobre a sessão

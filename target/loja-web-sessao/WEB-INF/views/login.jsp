@@ -1,85 +1,29 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Loja Web</title>
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="<c:url value='/assets/css/style.css'/>">
 </head>
 <body>
-
-<header class="topo">
-    <div class="container topo-conteudo">
-        <div>
-            <h1>Loja Web</h1>
-            <span>Programação para Web I</span>
-        </div>
-
-        <nav class="menu">
-            <a href="${pageContext.request.contextPath}/">Início</a>
-            <a href="${pageContext.request.contextPath}/produtos">Produtos</a>
-            <a href="${pageContext.request.contextPath}/carrinho">Carrinho</a>
-        </nav>
-    </div>
-</header>
-
-<main class="login-container">
-    <section class="login-card">
-        <div class="login-cabecalho">
-            <div class="login-icone">👤</div>
-            <h2>Entre na sua conta</h2>
-            <p>Informe seu e-mail e senha para continuar.</p>
-        </div>
-
-        <c:if test="${erroLogin}">
-            <div class="mensagem erro" role="alert">
-                E-mail ou senha inválida.
-            </div>
-        </c:if>
-
-        <form action="${pageContext.request.contextPath}/login"
-              method="post">
-
-            <div class="campo">
-                <label for="email">E-mail</label>
-                <input type="email"
-                       id="email"
-                       name="email"
-                       placeholder="Digite seu e-mail"
-                       autocomplete="username"
-                       value="<c:out value='${emailInformado}'/>"
-                       required>
-            </div>
-
-            <div class="campo">
-                <label for="senha">Senha</label>
-                <input type="password"
-                       id="senha"
-                       name="senha"
-                       placeholder="Digite sua senha"
-                       autocomplete="current-password"
-                       required>
-            </div>
-
-            <button class="btn btn-primario btn-bloco" type="submit">
-                Entrar
-            </button>
-        </form>
-        
-        <div class="login-ajuda">
-            <p>Não tem uma conta?
-                <a href="${pageContext.request.contextPath}/cadastro">Crie uma.</a>
-            </p>
-        </div>
-    </section>
+<main class="auth">
+    <h1>Entrar</h1>
+    <c:if test="${erroLogin}">
+        <p class="error">E-mail ou senha incorretos.</p>
+    </c:if>
+    <form method="post" action="<c:url value='/login'/>">
+        <label>E-mail
+            <input type="email" name="email" value="${emailInformado}" required>
+        </label>
+        <label>Senha
+            <input type="password" name="senha" required>
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+    <p>Não tem conta? <a href="<c:url value='/cadastro'/>">Cadastrar</a></p>
 </main>
-
-<footer>
-    <div class="container">Programação para Web I</div>
-</footer>
-
 </body>
 </html>
