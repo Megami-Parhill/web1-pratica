@@ -1,51 +1,68 @@
-# Loja Web — Java Web e banco de dados
+# Loja Web — E-commerce com PostgreSQL
 
-Projeto da atividade prática de Programação para Web I, usando Java EE 8, Servlet 4.0, JSP, EL/JSTL, Maven, JDBC e PostgreSQL.
+**Aluno:** Nicole de Almeida Marciano.
 
-## Requisitos
-- JDK 8 ou superior (o projeto compila com alvo Java 8).
-- Maven 3.6 ou superior.
-- Servidor Servlet 4.0 compatível com `javax.*`, como Apache Tomcat 9.
-- Docker e Docker Compose para iniciar o Tomcat e PostgreSQL juntos.
+Aplicação de e-commerce em Java Web (Servlet 4, JSP e JSTL), com PostgreSQL,
+DAO/JDBC, carrinho mantido na sessão e fechamento de pedidos transacional.
 
-## Como executar
-1. Instale Docker Desktop e inicie o Docker.
-2. Na pasta do projeto, execute `docker compose up --build`.
-3. Acesse `http://localhost:8080/`.
-4. Para encerrar, execute `docker compose down`. Os dados continuam no volume `pgdata`.
+## Executar no GitHub Codespaces
 
-Para remover também os dados persistidos no banco, execute `docker compose down -v`.
+1. Abra este repositório em um Codespace. O `.devcontainer/devcontainer.json`
+   inicia PostgreSQL e Tomcat pelo Docker Compose.
+2. Aguarde a inicialização e a compilação Maven executada na criação do
+   Codespace. Para compilar novamente, execute:
+   ```bash
+   mvn clean package
+   ```
+3. Abra a porta **8080** na aba **Ports** do Codespaces. Ela está configurada
+   com visibilidade **Public**. A aplicação é servida pelo Tomcat em
+   `https://<codespace>-8080.app.github.dev/`.
 
-Também é possível compilar o WAR com `mvn clean package` e implantá-lo em um Tomcat 9 com PostgreSQL disponível. Nesse caso, configure as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` antes de iniciar o servidor.
+O PostgreSQL usa o serviço `postgres` do Compose; as tabelas e os dados de
+demonstração são inicializados pela aplicação ao conectar. Para executar fora
+do Codespaces, use `docker compose up --build` e acesse
+`http://localhost:8080/`.
 
-## Banco de dados
-O PostgreSQL é configurado no `docker-compose.yml`, usando as mesmas variáveis `DB_*` do exemplo JDBC do professor. O esquema também é descrito em `src/main/resources/db/init.sql` e é inicializado automaticamente quando a aplicação inicia. Os dados ficam no volume Docker `pgdata`.
+## Acesso de demonstração
 
-Contas de demonstração (senha `123456` para todas):
-- Leon "Sexy" Kennedy: `leon@email.com`
-- Herbert Ludwig: `herbert@email.com`
-- Albert Wesker: `wesker@email.com`
+- E-mail: `teste@loja.com`
+- Senha: `123456`
 
-As credenciais também estão no arquivo `CREDENCIAIS-LOGIN.txt`.
+Também é possível criar uma conta pela página **Cadastrar**. Para conexão JDBC
+fora do Compose, configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e
+`DB_PASSWORD` (ou `DB_URL`).
 
-Também é possível criar uma conta pela opção **Sign up** ou pelo link de cadastro na página de login. Novas senhas são armazenadas com hash PBKDF2.
+## Endpoints principais
 
-## Endpoints
-- `GET /produtos`: lista os produtos.
-- `GET /cadastro` e `POST /cadastro`: exibe o formulário e cria uma conta.
-- `GET /carrinho`: exibe o carrinho da sessão atual, salvo no banco de dados.
-- `POST /carrinho/itens` com parâmetro de formulário `id`: adiciona produto ou aumenta sua quantidade.
-- `DELETE /carrinho/itens?id=2`: remove o produto de ID 2.
-- `DELETE /carrinho`: remove os itens do carrinho da sessão atual do banco.
+- `GET /` — página principal, início da aplicação e sessões ativas.
+- `GET /login`, `POST /login` — login.
+- `GET /cadastro`, `POST /cadastro` — cadastro de usuário.
+- `GET /produtos` — produtos ativos do PostgreSQL.
+- `GET /carrinho` — carrinho da sessão.
+- `POST /carrinho/itens` (`id`) — adiciona produto ao carrinho.
+- `GET /checkout` — revisão do pedido.
+- `POST /pedidos` — grava o pedido e seus itens em uma transação.
+- `POST /logout` — encerra a sessão.
 
-## Como testar DELETE
-Abra as ferramentas de desenvolvedor do navegador ou use curl. Para curl, a sessão precisa ser mantida com cookies:
-```bash
-curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/carrinho/itens?id=2'
-curl -i -c cookies.txt -b cookies.txt -X DELETE 'http://localhost:8080/carrinho'
-```
+`/produtos`, `/carrinho`, `/checkout` e `/pedidos` exigem autenticação. Os
+filtros de UTF-8 e autenticação são declarados em `WEB-INF/web.xml`.
 
-## Sobre a sessão
-O carrinho é associado ao identificador da `HttpSession` e persistido na tabela `cart_items`; cada navegador/sessão possui seu próprio carrinho. A operação `DELETE /carrinho` remove somente os itens daquela sessão e não invalida a sessão inteira.
+## Testar uma compra
 
-As JSPs usam EL/JSTL para renderização e não contêm Scriptlets.
+1. Entre com as credenciais de demonstração.
+2. Abra **Produtos**, adicione um ou mais itens e acesse o carrinho.
+3. Selecione **Finalizar compra**, confira cliente, quantidades e total.
+4. Selecione **Confirmar pedido**. A confirmação mostra o identificador do
+   pedido, e o carrinho da sessão é limpo somente depois do commit.
+5. Para conferir os registros, conecte ao PostgreSQL e consulte `pedido` e
+   `pedido_item`.
+
+Para validar a proteção, abra `/carrinho` em uma janela anônima: a resposta deve
+redirecionar para `/login`. Os arquivos em `/assets/*` continuam públicos.
+
+## Entrega
+
+- Repositório: URL deste repositório no GitHub.
+- Aplicação: URL pública da porta 8080 no Codespaces.
+- Capturas: página principal, checkout e redirecionamento para `/login` sem
+  autenticação. Teste a URL pública também em uma janela anônima.

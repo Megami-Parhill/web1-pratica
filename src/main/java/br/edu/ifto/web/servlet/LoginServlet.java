@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.UsuarioRepository;
+import br.edu.ifto.web.dao.UsuarioDAO;
 import br.edu.ifto.web.model.Usuario;
 
 import javax.servlet.ServletException;
@@ -15,11 +15,11 @@ import java.sql.SQLException;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    private UsuarioRepository usuarioRepository;
+    private UsuarioDAO usuarioDAO;
 
     @Override
     public void init() {
-        usuarioRepository = new UsuarioRepository();
+        usuarioDAO = new UsuarioDAO();
     }
 
     @Override
@@ -56,7 +56,7 @@ public class LoginServlet extends HttpServlet {
 
         Usuario usuario;
         try {
-            usuario = usuarioRepository.autenticar(email.trim(), senha);
+            usuario = usuarioDAO.autenticar(email.trim(), senha);
         } catch (SQLException e) {
             throw new ServletException("Não foi possível autenticar o usuário.", e);
         }

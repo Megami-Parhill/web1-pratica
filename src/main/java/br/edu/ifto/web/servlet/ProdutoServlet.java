@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.ProdutoRepository;
+import br.edu.ifto.web.dao.ProdutoDAO;
 import br.edu.ifto.web.model.Produto;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -13,13 +13,13 @@ import java.util.List;
 
 @WebServlet("/produtos")
 public class ProdutoServlet extends HttpServlet {
-    private final ProdutoRepository repository = new ProdutoRepository();
+    private final ProdutoDAO produtoDAO = new ProdutoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List<Produto> produtos = repository.listarTodos();
+            List<Produto> produtos = produtoDAO.listarTodos();
             request.setAttribute("produtos", produtos);
             request.getRequestDispatcher("/WEB-INF/views/produtos.jsp")
                     .forward(request, response);

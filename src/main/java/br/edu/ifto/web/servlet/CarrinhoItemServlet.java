@@ -1,6 +1,9 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.CarrinhoRepository;
+import br.edu.ifto.web.dao.ProdutoDAO;
+import br.edu.ifto.web.model.CarrinhoSessao;
+import br.edu.ifto.web.model.Produto;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -11,7 +14,7 @@ import java.sql.SQLException;
 
 @WebServlet("/carrinho/itens")
 public class CarrinhoItemServlet extends HttpServlet {
-    private final CarrinhoRepository repository = new CarrinhoRepository();
+    private final ProdutoDAO produtoDAO = new ProdutoDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -23,15 +26,19 @@ public class CarrinhoItemServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST, "ID inválido.");
                 return;
             }
-            if (!repository.adicionar(request.getSession().getId(), id)) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Produto não encontrado.");
+            Produto produto = produtoDAO.buscarPorId(id);
+            if (produto == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND,
+                        "Produto não encontrado.");
                 return;
             }
+            CarrinhoSessao.adicionar(request.getSession(), produto);
             response.sendRedirect(request.getContextPath() + "/carrinho");
         } catch (NumberFormatException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "ID inválido.");
         } catch (SQLException e) {
-            throw new ServletException("Não foi possível adicionar o produto ao carrinho.", e);
+            throw new ServletException(
+                    "Não foi possível adicionar o produto ao carrinho.", e);
         }
     }
 
@@ -40,7 +47,8 @@ public class CarrinhoItemServlet extends HttpServlet {
             throws ServletException, IOException {
         String idTexto = request.getParameter("id");
         if (idTexto == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Informe o id na query string.");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "Informe o id na query string.");
             return;
         }
         try {
@@ -49,14 +57,10 @@ public class CarrinhoItemServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST, "ID inválido.");
                 return;
             }
-            if (request.getSession(false) != null) {
-                repository.remover(request.getSession(false).getId(), id);
-            }
+            CarrinhoSessao.remover(request.getSession(), id);
             response.setStatus(HttpServletResponse.SC_NO_CONTENT);
         } catch (NumberFormatException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "ID inválido.");
-        } catch (SQLException e) {
-            throw new ServletException("Não foi possível remover o produto do carrinho.", e);
         }
     }
 }

@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.UsuarioRepository;
+import br.edu.ifto.web.dao.UsuarioDAO;
 import br.edu.ifto.web.model.Usuario;
 
 import javax.servlet.ServletException;
@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 public class CadastroServlet extends HttpServlet {
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-    private final UsuarioRepository usuarioRepository = new UsuarioRepository();
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -46,7 +46,7 @@ public class CadastroServlet extends HttpServlet {
 
         Usuario usuario;
         try {
-            usuario = usuarioRepository.cadastrar(nome, email, senha);
+            usuario = usuarioDAO.cadastrar(nome, email, senha);
         } catch (SQLException e) {
             if ("23505".equals(e.getSQLState())) {
                 exibirErro(request, response,

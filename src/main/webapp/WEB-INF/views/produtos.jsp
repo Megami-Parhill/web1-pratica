@@ -7,11 +7,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Loja Web</title>
+    <fmt:setLocale value="pt_BR"/>
     <link rel="stylesheet" href="<c:url value='/assets/css/style.css'/>">
 </head>
 <body>
 <header class="topbar">
-    <a class="brand" href="<c:url value='/produtos'/>">Loja Web</a>
+    <a class="brand" href="<c:url value='/'/>">Loja Web</a>
     <nav>
         <c:choose>
             <c:when test="${not empty usuarioLogado}">

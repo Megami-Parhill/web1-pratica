@@ -5,15 +5,20 @@ body { margin: 0; }
 .topbar a, .topbar button { color:white; }
 .topbar nav { display:flex; align-items:center; gap:1rem; }
 .topbar nav form { margin:0; }
+.topbar form { margin:0; }
 .brand { font-weight:bold; font-size:1.25rem; text-decoration:none; }
 main { max-width:960px; margin:2rem auto; padding:0 1rem; }
 .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
 .product-card { background:white; border-radius:.5rem; padding:1.25rem; box-shadow:0 1px 4px #0002; }
 .product-card strong { display:block; margin:.75rem 0; }
 button { border:0; border-radius:.25rem; padding:.65rem 1rem; background:#2563eb; color:white; cursor:pointer; }
+button:disabled { background:#9ca3af; cursor:not-allowed; }
+.button-link { display:inline-block; border-radius:.25rem; padding:.65rem 1rem; background:#2563eb; color:white; text-decoration:none; }
 .auth { max-width:420px; background:white; border-radius:.5rem; padding:2rem; box-shadow:0 1px 4px #0002; }
 .auth label { display:block; margin-bottom:1rem; }
 .auth input { display:block; width:100%; padding:.65rem; margin-top:.35rem; }
+.summary-card { margin:1.25rem 0; padding:1.25rem; border-radius:.5rem; background:white; box-shadow:0 1px 4px #0002; }
 .error { color:#b91c1c; }
 table { width:100%; border-collapse:collapse; background:white; }
 th, td { padding:.75rem; border-bottom:1px solid #ddd; text-align:left; }
+footer { margin-top:3rem; padding:1rem 2rem; background:#111827; color:white; text-align:center; }

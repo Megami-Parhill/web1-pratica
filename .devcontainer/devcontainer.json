@@ -1,0 +1,15 @@
+{
+  "name": "Loja Web - PostgreSQL",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Loja Web",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "mvn -q -DskipTests package",
+  "shutdownAction": "stopCompose"
+}
